@@ -1,7 +1,7 @@
 # rag-workbench
 
 [![CI](https://github.com/Reda-Abdellah/rag-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Reda-Abdellah/rag-workbench/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)
+![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **A modular, config-driven RAG toolkit, with a reproducible benchmark that says which
@@ -145,7 +145,7 @@ model at all to agentic GraphRAG.
 - **Incremental indexing.** Content hash plus mtime per source; changed files have their
   stale chunks removed from every store before re-indexing.
 - **Tested without services.** The suite runs in about a second with mock LLMs and
-  embedders; CI runs lint, format and tests on Python 3.10 and 3.12.
+  embedders; CI runs lint, format and tests on Python 3.10 to 3.13.
 - **Decisions are written down.** Eleven ADRs in [`docs/decisions/`](docs/decisions/).
 
 ## Reproduce the benchmark
