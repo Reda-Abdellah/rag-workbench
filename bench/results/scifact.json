@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "documents": 5183,
+    "queries": 300,
+    "hardware": "x86_64, NVIDIA GeForce RTX 4060 Laptop GPU, Python 3.12.3"
+  },
+  "rows": [
+    {
+      "system": "BM25",
+      "ndcg@10": 0.6646,
+      "recall@10": 0.7816,
+      "recall@100": 0.8859,
+      "latency_ms_p50": 11.6,
+      "index_s": 0.0
+    },
+    {
+      "system": "Dense \u00b7 e5-small, no prefixes",
+      "ndcg@10": 0.6694,
+      "recall@10": 0.8046,
+      "recall@100": 0.9217,
+      "latency_ms_p50": 48.4,
+      "index_s": 61.1
+    },
+    {
+      "system": "Dense \u00b7 e5-small",
+      "ndcg@10": 0.677,
+      "recall@10": 0.8066,
+      "recall@100": 0.925,
+      "latency_ms_p50": 46.9,
+      "index_s": 52.9
+    },
+    {
+      "system": "Dense \u00b7 e5-base",
+      "ndcg@10": 0.6939,
+      "recall@10": 0.8072,
+      "recall@100": 0.9393,
+      "latency_ms_p50": 41.9,
+      "index_s": 130.1
+    },
+    {
+      "system": "Dense \u00b7 bge-m3",
+      "ndcg@10": 0.6437,
+      "recall@10": 0.7834,
+      "recall@100": 0.9037,
+      "latency_ms_p50": 65.1,
+      "index_s": 434.8
+    },
+    {
+      "system": "Hybrid \u00b7 BM25 + e5-base (RRF)",
+      "ndcg@10": 0.7041,
+      "recall@10": 0.8314,
+      "recall@100": 0.9517,
+      "latency_ms_p50": 81.3,
+      "index_s": 0.0
+    },
+    {
+      "system": "Hybrid + cross-encoder rerank",
+      "ndcg@10": 0.6963,
+      "recall@10": 0.8278,
+      "recall@100": null,
+      "latency_ms_p50": 342.5,
+      "index_s": 0.0
+    }
+  ]
+}

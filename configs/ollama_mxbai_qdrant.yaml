@@ -1,0 +1,29 @@
+pipeline: ollama_mxbai_qdrant
+# Generation: llama3.2:3b (3B, ~2GB VRAM) — fastest small model
+# Embeddings: mxbai-embed-large (1024-dim, 670MB) — best English precision
+# Vector store: Qdrant local path mode
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:
+    type: ollama
+    model_name: mxbai-embed-large
+    base_url: http://localhost:11434
+  document_store: {type: sqlite, path: .rag/ollama_mxbai.db}
+  vector_store:
+    type: qdrant
+    path: .qdrant_ollama_mxbai
+    collection: rag_mxbai
+    vector_size: 1024
+  llm:
+    type: ollama
+    model: llama3.2:3b
+    base_url: http://localhost:11434
+  query_processor: {type: identity}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: mmr, lambda_: 0.6}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

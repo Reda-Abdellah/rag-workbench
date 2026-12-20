@@ -1,0 +1,30 @@
+pipeline: hybrid_graph_agentic
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:
+    type: cached
+    cache_path: .rag/embedding_cache.db
+    inner: {type: sentence-transformer, model_name: BAAI/bge-m3}
+  document_store: {type: sqlite, path: .rag/full.db}
+  vector_store:   {type: qdrant, path: .qdrant_data, collection: rag_full, vector_size: 768}
+  graph_store:
+    type: networkx
+    persist_path: .rag/full_graph.json
+  entity_extractor: {type: regex}
+  llm:
+    type: openai
+    model: gpt-4o-mini
+    api_key: ""
+  query_processor: {type: hyde}
+  retriever:
+    type: agentic
+    max_iterations: 3
+    min_results: 3
+    base_retriever:
+      type: hybrid
+      sparse: {type: bm25}
+      dense:  {type: dense}
+  reranker:  {type: mmr, lambda_: 0.6}
+  generator: {type: chain_of_thought, max_context_chunks: 6}
+  evaluator: {type: simple}

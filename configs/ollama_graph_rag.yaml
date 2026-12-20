@@ -1,0 +1,32 @@
+pipeline: ollama_graph_rag
+# Full local GraphRAG — no cloud, no API key
+# Generation: phi4-mini  |  Embeddings: nomic-embed-text  |  Graph: networkx
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:
+    type: ollama
+    model_name: nomic-embed-text
+    base_url: http://localhost:11434
+  document_store: {type: sqlite, path: .rag/ollama_graph.db}
+  vector_store:
+    type: qdrant
+    path: .qdrant_ollama_graph
+    collection: rag_graph
+    vector_size: 768
+  graph_store:
+    type: networkx
+    persist_path: .rag/ollama_graph.json
+  entity_extractor: {type: regex}
+  llm:
+    type: ollama
+    model: phi4-mini
+    base_url: http://localhost:11434
+  query_processor: {type: identity}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: mmr, lambda_: 0.6}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

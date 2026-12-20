@@ -1,0 +1,28 @@
+pipeline: qdrant_rag
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:
+    type: cached
+    cache_path: .rag/embedding_cache.db
+    inner:
+      type: sentence-transformer
+      model_name: BAAI/bge-m3
+  document_store: {type: sqlite, path: .rag/qdrant.db}
+  vector_store:
+    type: qdrant
+    path: .qdrant_data
+    collection: rag
+    vector_size: 768
+  llm:
+    type: openai
+    model: gpt-4o-mini
+    api_key: ""
+  query_processor: {type: multi_query, n: 3}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: cross_encoder}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

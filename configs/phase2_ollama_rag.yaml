@@ -1,0 +1,19 @@
+pipeline: ollama_rag
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:  {type: sentence-transformer, model_name: BAAI/bge-m3}
+  document_store: {type: sqlite, path: .rag/ollama.db}
+  vector_store:   {type: cosine}
+  llm:
+    type: ollama
+    model: llama3
+    base_url: http://localhost:11434
+  query_processor: {type: identity}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: identity}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

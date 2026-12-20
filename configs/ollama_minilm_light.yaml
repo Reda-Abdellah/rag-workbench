@@ -1,0 +1,29 @@
+pipeline: ollama_minilm_light
+# Generation: llama3.2:3b
+# Embeddings: all-minilm (384-dim, 46MB) — minimal hardware, CPU-only
+# Vector store: Qdrant local path mode
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: recursive, chunk_size: 512, overlap: 64}
+  embedder:
+    type: ollama
+    model_name: all-minilm
+    base_url: http://localhost:11434
+  document_store: {type: sqlite, path: .rag/ollama_minilm.db}
+  vector_store:
+    type: qdrant
+    path: .qdrant_ollama_minilm
+    collection: rag_minilm
+    vector_size: 384
+  llm:
+    type: ollama
+    model: llama3.2:3b
+    base_url: http://localhost:11434
+  query_processor: {type: identity}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: identity}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

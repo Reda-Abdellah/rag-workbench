@@ -1,0 +1,21 @@
+pipeline: database_rag
+modules:
+  ingestor:        {type: database}
+  chunker:         {type: recursive, chunk_size: 512, overlap: 64}
+  embedder:
+    type: cached
+    cache_path: .rag/embedding_cache.db
+    inner: {type: sentence-transformer, model_name: BAAI/bge-m3}
+  document_store:  {type: sqlite, path: .rag/db_ingest.db}
+  vector_store:    {type: qdrant, path: .qdrant_data, collection: rag, vector_size: 768}
+  llm:
+    type: ollama
+    model: llama3
+  query_processor: {type: identity}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: identity}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

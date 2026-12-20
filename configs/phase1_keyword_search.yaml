@@ -1,0 +1,11 @@
+pipeline: keyword_search
+modules:
+  ingestor:        {type: file}
+  chunker:         {type: recursive, chunk_size: 512, overlap: 64}
+  embedder:        {type: mock}
+  document_store:  {type: sqlite, path: .rag/keyword.db}
+  query_processor: {type: identity}
+  retriever:       {type: bm25}
+  reranker:        {type: identity}
+  generator:       {type: search_engine, max_results: 10}
+  evaluator:       {type: simple}

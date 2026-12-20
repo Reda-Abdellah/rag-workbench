@@ -1,0 +1,29 @@
+pipeline: ollama_nomic_qdrant
+# Generation: phi4-mini (3.8B, ~3GB VRAM) — best quality/size for RAG
+# Embeddings: nomic-embed-text (768-dim, 274MB, 8K context) — best default
+# Vector store: Qdrant local path mode — no Docker needed
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:
+    type: ollama
+    model_name: nomic-embed-text
+    base_url: http://localhost:11434
+  document_store: {type: sqlite, path: .rag/ollama_nomic.db}
+  vector_store:
+    type: qdrant
+    path: .qdrant_ollama_nomic
+    collection: rag_nomic
+    vector_size: 768
+  llm:
+    type: ollama
+    model: phi4-mini
+    base_url: http://localhost:11434
+  query_processor: {type: identity}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: mmr, lambda_: 0.6}
+  generator: {type: standard, max_context_chunks: 5}
+  evaluator: {type: simple}

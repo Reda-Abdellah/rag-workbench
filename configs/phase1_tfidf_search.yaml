@@ -1,0 +1,11 @@
+pipeline: tfidf_search
+modules:
+  ingestor:        {type: file}
+  chunker:         {type: fixed, chunk_size: 512, overlap: 64}
+  embedder:        {type: mock}
+  document_store:  {type: sqlite, path: .rag/tfidf.db}
+  query_processor: {type: identity}
+  retriever:       {type: tfidf}
+  reranker:        {type: identity}
+  generator:       {type: search_engine}
+  evaluator:       {type: simple}

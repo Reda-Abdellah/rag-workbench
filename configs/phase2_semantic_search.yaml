@@ -1,0 +1,12 @@
+pipeline: semantic_search
+modules:
+  ingestor:        {type: file}
+  chunker:         {type: recursive, chunk_size: 512, overlap: 64}
+  embedder:        {type: sentence-transformer, model_name: BAAI/bge-m3}
+  document_store:  {type: sqlite, path: .rag/semantic.db}
+  vector_store:    {type: cosine}
+  query_processor: {type: identity}
+  retriever:       {type: dense}
+  reranker:        {type: identity}
+  generator:       {type: search_engine}
+  evaluator:       {type: simple}

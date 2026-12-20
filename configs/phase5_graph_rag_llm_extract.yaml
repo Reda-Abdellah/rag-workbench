@@ -1,0 +1,26 @@
+pipeline: graph_rag_llm_extract
+modules:
+  ingestor:  {type: file}
+  chunker:   {type: hierarchical, parent_size: 1024, child_size: 256, overlap: 32}
+  embedder:
+    type: cached
+    cache_path: .rag/embedding_cache.db
+    inner: {type: sentence-transformer, model_name: BAAI/bge-m3}
+  document_store: {type: sqlite, path: .rag/graph_llm.db}
+  vector_store:   {type: qdrant, path: .qdrant_data, collection: rag, vector_size: 768}
+  graph_store:
+    type: networkx
+    persist_path: .rag/knowledge_graph_llm.json
+  entity_extractor: {type: llm}
+  llm:
+    type: openai
+    model: gpt-4o-mini
+    api_key: ""
+  query_processor: {type: multi_query, n: 3}
+  retriever:
+    type: hybrid
+    sparse: {type: bm25}
+    dense:  {type: dense}
+  reranker:  {type: cross_encoder}
+  generator: {type: chain_of_thought, max_context_chunks: 5}
+  evaluator: {type: ragas}
